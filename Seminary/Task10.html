@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мои финансы</title>
+    <link rel="stylesheet" href="style10.css" />
+</head>
+<body>
+
+    <div class="app-container">
+        <h1>Мои финансы — Вариант 1</h1>
+        <div class="filters-panel">
+            <div class="filter-group">
+                <label for="filter-type">Тип:</label>
+                <select id="filter-type">
+                    <option value="all">Все</option>
+                    <option value="income">Доход</option>
+                    <option value="expense">Расход</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-category">Категория:</label>
+                <select id="filter-category">
+                    <option value="all">Все</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-date-from">Дата от:</label>
+                <input type="date" id="filter-date-from" />
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-date-to">Дата до:</label>
+                <input type="date" id="filter-date-to" />
+            </div>
+
+            <button id="reset-btn" class="btn-reset">Сбросить</button>
+        </div>
+
+        <div class="table-wrapper">
+            <table id="finance-table">
+                <thead>
+                    <tr>
+                        <th data-sort="date">Дата <span class="sort-icon">▼</span></th>
+                        <th>Тип</th>
+                        <th>Категория</th>
+                        <th>Описание</th>
+                        <th data-sort="amount">Сумма <span class="sort-icon">▼</span></th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="summary-panel">
+            <div class="summary-item">
+                <span>Доходы:</span> <span id="sum-income" class="income">0 ₽</span>
+            </div>
+            <div class="summary-item">
+                <span>Расходы:</span> <span id="sum-expense" class="expense">0 ₽</span>
+            </div>
+            <div class="summary-item">
+                <span>Баланс:</span> <span id="sum-balance" class="balance">0 ₽</span>
+            </div>
+            <div class="summary-item">
+                <span>Операций:</span> <span id="count-ops">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="Script10.js"></script>
+</body>
+</html>

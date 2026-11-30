@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Мои задачи (LocalStorage)</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --overdue-bg: #fef2f2;
+            --overdue-border: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .app-container {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            width: 100%;
+            max-width: 800px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .task-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+            .task-form input[type="text"] {
+                flex: 2;
+                padding: 10px 14px;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                font-size: 16px;
+                outline: none;
+                transition: border-color 0.2s;
+            }
+
+            .task-form input[type="date"] {
+                flex: 1;
+                padding: 10px 14px;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                font-size: 16px;
+                outline: none;
+                font-family: inherit;
+            }
+
+            .task-form input:focus {
+                border-color: var(--primary);
+            }
+
+        .btn-add {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-weight: 500;
+        }
+
+            .btn-add:hover {
+                background-color: var(--primary-hover);
+            }
+
+        .error-message {
+            color: var(--danger);
+            font-size: 14px;
+            min-height: 20px;
+            margin-bottom: 15px;
+        }
+
+        .filter-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+            .filter-section select {
+                padding: 6px 10px;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                font-size: 14px;
+                outline: none;
+                cursor: pointer;
+            }
+
+        .task-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background-color: #fafafa;
+            transition: all 0.2s;
+        }
+
+            .task-item.overdue {
+                background-color: var(--overdue-bg);
+                border-color: var(--overdue-border);
+            }
+
+        .task-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .task-title {
+            font-weight: 600;
+            font-size: 16px;
+            color: #111827;
+        }
+
+        .task-date {
+            font-size: 14px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .task-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-select {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background-color: white;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .btn-delete {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-weight: 500;
+        }
+
+            .btn-delete:hover {
+                background-color: var(--danger-hover);
+            }
+
+        .stats {
+            margin-top: 20px;
+            text-align: right;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <h1>Мои задачи</h1>
+
+        <form id="task-form" class="task-form">
+            <input type="text" id="task-title" placeholder="Название задачи" maxlength="100" required>
+            <input type="date" id="task-date" required>
+            <button type="submit" class="btn-add">Добавить</button>
+        </form>
+
+        <div id="error-message" class="error-message"></div>
+
+        <div class="filter-section">
+            <label for="filter-select">Фильтр по статусу:</label>
+            <select id="filter-select">
+                <option value="all">Все</option>
+                <option value="todo">В работе</option>
+                <option value="done">Выполнено</option>
+                <option value="postponed">Отложено</option>
+            </select>
+        </div>
+
+        <ul id="task-list" class="task-list"></ul>
+
+        <div id="stats" class="stats"></div>
+    </div>
+    <script src="Script9.js" defer></script>
+</body>
+</html>
